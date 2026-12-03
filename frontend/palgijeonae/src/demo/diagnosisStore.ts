@@ -183,7 +183,7 @@ const LEGAL_SOURCE = {
 }
 
 function buildResult(product: DemoProduct): Pick<ProductResult, 'resultStatus' | 'summary' | 'toolReviews' | 'requiredActions' | 'notices'> {
-  const notices = ['포트폴리오 데모에서 만든 예시 결과예요. 실제 AI 진단은 수행하지 않았어요.']
+  const notices: string[] = []
   // 구매대행으로 판매한다고 답한 전기용품은 인증 의무가 없어 "허용"으로 보여 준다.
   const isAgent = product.answerText?.includes('구매대행') ?? false
 
