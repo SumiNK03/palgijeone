@@ -1,12 +1,16 @@
 import { useEffect } from "react"
 import { Link, useNavigate } from "react-router-dom"
 
+import type { SocialProvider } from "@/api/users.ts"
 import google from "@/assets/login-google.png"
 import kakao from "@/assets/login-kakao.png"
 // TODO: Naver 로그인 기능은 공개 심사 준비 이슈로 화면에 표시하지 않음.
 // import naver from "@/assets/login-naver.png"
 import SectionIntro from "@/components/common/SectionIntro/index.tsx"
 import { POLICY_LINKS } from "@/constants/navigation.ts"
+import { IS_STATIC_DEMO } from "@/demo/flag.ts"
+import { startDemoSession } from "@/demo/session.ts"
+import { withBase } from "@/lib/basePath.ts"
 import LoginButton from "@/pages/Login/components/LoginButton.tsx"
 import { useAuthStore } from "@/store/useAuthStore.ts"
 
@@ -27,7 +31,14 @@ function LoginPage() {
     }, [isLoggedIn, navigate])
 
     const handleSocialLogin = (provider: Provider) => {
-        const redirectUri = `${window.location.origin}/oauth/callback`
+        // 정적 데모: 외부 로그인으로 나가지 않고 가짜 세션을 만든 뒤, 실제와 같은 /oauth/callback 흐름(세션 복구 → 메인 이동)을 그대로 탄다.
+        if (IS_STATIC_DEMO) {
+            startDemoSession(provider.toUpperCase() as SocialProvider)
+            navigate('/oauth/callback')
+            return
+        }
+
+        const redirectUri = `${window.location.origin}${withBase('/oauth/callback')}`
         window.location.href = `${API_URL}/oauth2/authorization/${provider}?redirect_uri=${encodeURIComponent(redirectUri)}`
     }
 

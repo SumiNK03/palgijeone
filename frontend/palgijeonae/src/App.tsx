@@ -4,6 +4,9 @@ import { BrowserRouter, Route,Routes } from 'react-router-dom'
 
 import { reissueAccessToken } from '@/api/core/client.ts'
 import { isSessionRejectedError } from '@/api/core/sessionRejected.ts'
+import { IS_STATIC_DEMO } from '@/demo/flag.ts'
+import { readDemoSession } from '@/demo/session.ts'
+import { ROUTER_BASENAME, stripBase } from '@/lib/basePath.ts'
 import { clearAllAnswerDrafts } from '@/pages/Question/utils/answerDraft.ts'
 
 import ProtectedRoute from './components/common/ProtectedRoute/index.tsx'
@@ -29,12 +32,17 @@ function App() {
     // accessToken은 메모리에만 있어 새로고침으로 사라지므로, refresh_token 쿠키로 세션을 복구한다.
     // /oauth/callback은 자체적으로 reissue를 수행하므로 여기서는 건너뛴다.
     const restoreSession = () => {
-      if (window.location.pathname === '/oauth/callback') {
+      if (stripBase(window.location.pathname) === '/oauth/callback') {
         return
       }
       // bfcache로 복원된 페이지는 zustand 상태도 그대로 유지되므로,
       // 이미 로그인 상태라면 reissue로 리프레시 토큰을 불필요하게 회전시키지 않는다.
       if (useAuthStore.getState().isLoggedIn) {
+        useAuthStore.getState().markAuthReady()
+        return
+      }
+      // 정적 데모: 데모 로그인 전에는 복구할 세션이 없으므로 reissue(401)를 보내지 않는다.
+      if (IS_STATIC_DEMO && !readDemoSession()) {
         useAuthStore.getState().markAuthReady()
         return
       }
@@ -63,7 +71,7 @@ function App() {
 
   return (
     <div className="">
-      <BrowserRouter>
+      <BrowserRouter basename={ROUTER_BASENAME}>
         <SentryRoutes>
           <Route element={<Layout />}>
             <Route path="/" element={<MainPage />} />
