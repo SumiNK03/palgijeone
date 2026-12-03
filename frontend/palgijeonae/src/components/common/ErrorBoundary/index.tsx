@@ -1,6 +1,7 @@
 import { Component, type ReactNode } from "react";
 
 import Button from "@/components/common/Button";
+import { withBase } from "@/lib/basePath";
 
 interface ErrorBoundaryProps {
     children: ReactNode
@@ -26,7 +27,7 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
             return (
                 <div className="flex w-full flex-col items-center justify-center gap-6 py-24">
                     <p className="text-lg font-medium text-neutral-text">예상치 못한 오류가 발생했어요.</p>
-                    <Button text="메인으로 돌아가기" onClick={() => { window.location.href = "/"; }} fontSize={15} />
+                    <Button text="메인으로 돌아가기" onClick={() => { window.location.href = withBase("/"); }} fontSize={15} />
                 </div>
             );
         }

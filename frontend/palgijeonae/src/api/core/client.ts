@@ -1,6 +1,7 @@
 import * as Sentry from '@sentry/react'
 import axios, { AxiosError } from 'axios'
 
+import { withBase } from '@/lib/basePath'
 import { useAuthStore } from '@/store/useAuthStore'
 
 import { classifyApiError, toPathTemplate } from './sentryErrorPolicy'
@@ -67,7 +68,7 @@ apiClient.interceptors.response.use(
         }
 
         useAuthStore.getState().logout()
-        window.location.href = '/login'
+        window.location.href = withBase('/login')
         throw error
     }
 )

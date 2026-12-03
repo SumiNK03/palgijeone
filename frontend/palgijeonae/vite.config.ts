@@ -6,6 +6,8 @@ import { defineConfig } from 'vitest/config'
 
 // https://vite.dev/config/
 export default defineConfig({
+  // GitHub Pages처럼 하위 경로(/저장소이름/)에 배포할 때 PAGES_BASE로 지정한다. 기본값은 루트.
+  base: process.env.PAGES_BASE ?? '/',
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
@@ -29,7 +31,7 @@ export default defineConfig({
       reporter: ['text', 'html', 'json-summary'],
       include: ['src/**/*.{ts,tsx}'],
       // 테스트 코드와 테스트 보조 파일, BE 없이 화면을 볼 때만 쓰는 목업, 타입 선언, 앱 시작 코드(main, Sentry 초기화)는 측정하지 않는다.
-      exclude: ['src/**/*.test.{ts,tsx}', 'src/test/**', 'src/api/mock/**', 'src/**/*.d.ts', 'src/main.tsx', 'src/instrument.ts'],
+      exclude: ['src/**/*.test.{ts,tsx}', 'src/test/**', 'src/api/mock/**', 'src/demo/**', 'src/**/*.d.ts', 'src/main.tsx', 'src/instrument.ts'],
       thresholds: { statements: 70, branches: 70, functions: 70, lines: 70 },
     },
   },
