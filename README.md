@@ -2,10 +2,11 @@
 
 해외에서 들여온 상품을 국내에서 팔기 전에, 어떤 인증·규제 대상인지 법령 근거와 함께 진단해 주는 서비스입니다.
 
-- 서비스: https://palgijeone.com
-- API 문서(BE): https://palgijeone.com/swagger-ui/index.html
-- API 문서(AI) : https://palgijeone.com/docs
+- 서비스(종료): https://palgijeone.com
+- API 문서(BE, 종료): https://palgijeone.com/swagger-ui/index.html
+- API 문서(AI, 종료) : https://palgijeone.com/docs
 - 테크스펙: [위키 테크스펙](https://github.com/kakaotechcampus-4/ktc4-kangwon-3/wiki/테크스펙)
+- FE(BE 연동 목업 처리): https://sumink03.github.io/palgijeone/
 
 > 진단 결과는 법령 근거에 따른 참고 정보이며 법률 자문이나 확정 판단이 아닙니다.
 
